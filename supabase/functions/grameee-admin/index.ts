@@ -12,10 +12,10 @@ const corsHeaders = {
 
 const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
 const serviceRoleKey = Deno.env.get("GRAMEEE_SERVICE_ROLE_KEY") ?? "";
-const gmailClientId = Deno.env.get("GMAIL_CLIENT_ID") ?? "";
-const gmailClientSecret = Deno.env.get("GMAIL_CLIENT_SECRET") ?? "";
-const gmailRefreshToken = Deno.env.get("GMAIL_REFRESH_TOKEN") ?? "";
-const gmailSenderEmail = Deno.env.get("GMAIL_SENDER_EMAIL") ?? "";
+const gmailClientId = Deno.env.get("HELP_GMAIL_CLIENT_ID") ?? Deno.env.get("GMAIL_CLIENT_ID") ?? "";
+const gmailClientSecret = Deno.env.get("HELP_GMAIL_CLIENT_SECRET") ?? Deno.env.get("GMAIL_CLIENT_SECRET") ?? "";
+const gmailRefreshToken = Deno.env.get("HELP_GMAIL_REFRESH_TOKEN") ?? Deno.env.get("GMAIL_REFRESH_TOKEN") ?? "";
+const gmailSenderEmail = Deno.env.get("HELP_GMAIL_SENDER_EMAIL") ?? Deno.env.get("GMAIL_SENDER_EMAIL") ?? "";
 const gmailNotifyRecipient = Deno.env.get("GMAIL_NOTIFY_RECIPIENT") ?? "";
 const frameworkDownloadRecipient = "help@greenruraleconomy.in";
 const consortiumEmailBccRecipients = "tanmay.mukherji@rainmatter.org, thejaswinibs@rainmatter.org";
@@ -451,6 +451,7 @@ async function handleSaveConsortiumEmailTemplate(token: string, authHeader: stri
 
 async function handlePreviewConsortiumEmail(authHeader: string, name: string, email: string) {
   try {
+    await getGmailAccessToken();
     return jsonResponse({
       ok: true,
       preview: await buildConsortiumEmailPreview(authHeader, name, email),
