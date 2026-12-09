@@ -18,7 +18,6 @@ const gmailRefreshToken = Deno.env.get("HELP_GMAIL_REFRESH_TOKEN") ?? Deno.env.g
 const gmailSenderEmail = Deno.env.get("HELP_GMAIL_SENDER_EMAIL") ?? Deno.env.get("GMAIL_SENDER_EMAIL") ?? "";
 const gmailNotifyRecipient = Deno.env.get("GMAIL_NOTIFY_RECIPIENT") ?? "";
 const frameworkDownloadRecipient = "help@greenruraleconomy.in";
-const consortiumEmailBccRecipients = "tanmay.mukherji@rainmatter.org, thejaswinibs@rainmatter.org";
 const consortiumEmailTemplateKey = "consortium_email_template";
 const consortiumEmailSubject = "GramEEE Consortium Enquiry";
 const defaultConsortiumEmailTemplate = [
@@ -317,7 +316,6 @@ async function sendConsortiumEmailNotification(senderName: string, senderEmail: 
     `From: ${gmailSenderEmail}`,
     `To: ${frameworkDownloadRecipient}`,
     `Cc: ${senderEmail}`,
-    `Bcc: ${consortiumEmailBccRecipients}`,
     `Reply-To: ${senderEmail}`,
     `Subject: ${consortiumEmailSubject}`,
     "Content-Type: text/plain; charset=UTF-8",
@@ -417,7 +415,6 @@ async function buildConsortiumEmailPreview(authHeader: string, name: string, ema
     from: gmailSenderEmail,
     to: frameworkDownloadRecipient,
     cc: sender.senderEmail,
-    bcc: consortiumEmailBccRecipients,
     replyTo: sender.senderEmail,
     subject: consortiumEmailSubject,
     body,
